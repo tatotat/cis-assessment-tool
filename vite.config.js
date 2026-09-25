@@ -8,4 +8,7 @@ export default defineConfig({
       '@': '/src',
     },
   },
+  test: {
+    environment: 'node',
+  },
 });
