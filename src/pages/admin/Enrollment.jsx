@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import {
   UserPlus, Trash2, Copy, RefreshCw, Link2, Download,
   CheckCircle, AlertCircle, Clock, PlayCircle, ClipboardList, ListChecks

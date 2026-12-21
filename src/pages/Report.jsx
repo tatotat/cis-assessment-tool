@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router';
 import {
   Download, RefreshCw, AlertTriangle, CheckCircle, AlertCircle,
   Shield, Calendar, User, Hash, ChevronDown, ChevronUp, Search

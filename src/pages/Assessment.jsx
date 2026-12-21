@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import {
   ChevronLeft, ChevronRight, CheckCircle, AlertTriangle,
   Save, BarChart2, List, Info, Flag, ChevronDown, ChevronUp
