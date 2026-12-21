@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { Shield, AlertCircle, Info, CheckCircle, Copy, Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase, IS_DEMO_MODE, getAdminProfile, claimFirstAdmin } from '../../lib/supabase';

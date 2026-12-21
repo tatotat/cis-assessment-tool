@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router';
 import {
   Shield, LayoutDashboard, Building2, ClipboardList,
   LogOut, Menu, X, ChevronRight, Users, Settings, Languages,

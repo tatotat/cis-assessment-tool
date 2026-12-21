@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router';
 import {
   ClipboardList, Download, Zap, Clock, Calendar, TrendingUp,
   GraduationCap, AlertCircle, ArrowLeft, Users

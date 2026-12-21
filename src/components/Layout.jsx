@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router';
 import { Shield, ChevronRight, LayoutDashboard, Mail, Globe, Scale } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import useAssessmentStore from '../stores/assessmentStore';
