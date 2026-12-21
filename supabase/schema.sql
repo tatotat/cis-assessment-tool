@@ -167,6 +167,34 @@ create policy "Admins can manage profiles" on public.profiles
   using (public.is_admin())
   with check (public.is_admin());
 
+-- Users may edit their own profile, but NOT role or organization_id (that
+-- would be self-promotion to admin, or reading another org's data). Only
+-- admins can change them through the API. SECURITY INVOKER on purpose:
+-- current_user is the role that ran the UPDATE, so SECURITY DEFINER functions
+-- (make_first_admin) and the service_role are not blocked.
+create or replace function public.protect_profile_fields()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+begin
+  if (new.role is distinct from old.role
+      or new.organization_id is distinct from old.organization_id)
+     and current_user in ('anon', 'authenticated')
+     and not public.is_admin() then
+    raise exception 'not allowed to change role or organization'
+      using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+
+revoke execute on function public.protect_profile_fields() from public, anon, authenticated;
+
+create trigger protect_profile_fields
+  before update on public.profiles
+  for each row execute function public.protect_profile_fields();
+
 -- Assessment Policies
 -- Direct table access is limited to admins and (read-only) org members.
 -- The anonymous assessment flow uses the session-scoped RPCs below —
@@ -226,12 +254,15 @@ create policy "Admins manage training_catalog" on public.training_catalog
 
 -- Updated at trigger function
 create or replace function public.handle_updated_at()
-returns trigger as $$
+returns trigger
+language plpgsql
+set search_path = public
+as $$
 begin
   new.updated_at = now();
   return new;
 end;
-$$ language plpgsql;
+$$;
 
 -- Apply updated_at triggers
 create trigger handle_organizations_updated_at
@@ -276,6 +307,8 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute procedure public.handle_new_user();
 
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
 -- Updated-at trigger for app_users
 create trigger handle_app_users_updated_at
   before update on public.app_users
@@ -315,6 +348,12 @@ begin
   );
 end;
 $$;
+
+-- Signed-in users only (needed for the first-admin bootstrap); never anon.
+-- Once you have an admin you can close it completely:
+--   revoke execute on function public.make_first_admin() from authenticated;
+revoke execute on function public.make_first_admin() from public, anon;
+grant execute on function public.make_first_admin() to authenticated;
 
 -- ─── Manual Admin Setup (run in Supabase SQL Editor) ──────────────────────────
 -- If make_first_admin() doesn't work, run this manually replacing the email:

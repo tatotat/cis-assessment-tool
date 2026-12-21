@@ -72,7 +72,8 @@ A full-featured, non-technical-user-friendly web application implementing the **
 - Row Level Security locks direct table access to **admins only** (org members get read-only access to their own org's data)
 - The anonymous assessment flow goes exclusively through `SECURITY DEFINER` RPC functions that require the session ID as a bearer token — without it, no assessment data is readable or writable
 - The `locales` translation bucket is public-read, admin-only-write
-- Existing deployments: apply `supabase/migrations/003_security_hardening.sql`; fresh installs get everything from `supabase/schema.sql`
+- Signed-in users can edit their own profile but cannot change their `role` or `organization_id` (a trigger blocks self-promotion to admin); only admins can
+- Existing deployments: apply the migrations in `supabase/migrations/` in order (003–006); fresh installs get everything from `supabase/schema.sql`
 
 ### Demo Mode
 Runs fully offline without Supabase credentials using an in-memory data store:
